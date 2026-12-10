@@ -1,8 +1,9 @@
-
 #include "BoardGame_Framework.h"
 #include "MemoryXO.h"
 #include "NumericalXO.h"
 #include "SUS_Game.h"
+#include "FiveByFiveXO.h"
+#include "WordXO.h"
 
 #include <iostream>
 #include <memory>
@@ -19,6 +20,8 @@ int main() {
             << "  1. Memory Tic-Tac-Toe\n"
             << "  2. Numerical Tic-Tac-Toe\n"
             << "  3. SUS\n"
+            << "  4. 5x5 Tic-Tac-Toe\n"
+            << "  5. Word Tic-Tac-Toe\n"
             << "  0. Exit\n"
             << "========================================\n"
             << "Choose an option: ";
@@ -69,15 +72,33 @@ int main() {
 
             if (board->is_win(*players[0])) {
                 std::cout << players[0]->get_name()
-                          << " is the winner!\n";
+                    << " is the winner!\n";
             }
             else if (board->is_win(*players[1])) {
                 std::cout << players[1]->get_name()
-                          << " is the winner!\n";
+                    << " is the winner!\n";
             }
             else {
                 std::cout << "It's a draw!\n";
             }
+        }
+
+        else if (choice == 4) {
+            auto board = std::make_shared<FiveByFiveBoard>();
+            auto ui = std::make_shared<FiveByFiveConsoleUI>();
+            auto players = ui->setup_players();
+
+            bgf::GameEngine<char> engine(board, players, ui);
+            engine.run();
+        }
+
+        else if (choice == 5) {
+            auto board = std::make_shared<WordBoard>();
+            auto ui = std::make_shared<WordConsoleUI>();
+            auto players = ui->setup_players();
+
+            bgf::GameEngine<char> engine(board, players, ui);
+            engine.run();
         }
 
         else {
