@@ -124,14 +124,20 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="FiveByFiveXO.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="MemoryXO.cpp" />
     <ClCompile Include="NumericalXO.cpp" />
+    <ClCompile Include="SUS_Game.cpp" />
+    <ClCompile Include="WordXO.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="BoardGame_Framework.h" />
+    <ClInclude Include="FiveByFiveXO.h" />
     <ClInclude Include="MemoryXO.h" />
     <ClInclude Include="NumericalXO.h" />
+    <ClInclude Include="SUS_Game.h" />
+    <ClInclude Include="WordXO.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
