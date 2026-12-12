@@ -53,10 +53,10 @@ MisereConsoleUI::MisereConsoleUI():bgf::ConsoleUI<char>(3) {}
 std::array<std::shared_ptr<bgf::Player<char>>,2> MisereConsoleUI::setup_players() {
     std::array<std::shared_ptr<bgf::Player<char>>,2> players;
     std::string Labels[2] = {"Player X","Player O"};
-    char Symbols[2]= {"X","O"};
+    char Symbols[2]= {'X','O'};
     for (int i=0;i<2;i++) {
         std::string name = prompt_player_name(Labels[i]);
-        bgf::PlayerType type = prompt_player(Labels[i]);
+        bgf::PlayerType type = prompt_player_type(Labels[i]);
 
         if (type==bgf::PlayerType::HUMAN) {
             players[i]=std::make_shared<bgf::Player<char>>(name,Symbols[i],bgf::PlayerType::HUMAN);
@@ -72,8 +72,8 @@ std::array<std::shared_ptr<bgf::Player<char>>,2> MisereConsoleUI::setup_players(
 std::optional<bgf::Move<char> > MisereConsoleUI::get_human_move(const bgf::Player<char> &player) {
     int x,y;
     std::cout<<"\n"<<player.get_name()<<" ("<<player.get_symbol()<<"), enter x and y (0 to 2): ";
-    While(!(std::cin >> x >> y) || x < 0 || x > 2 || y < 0 || y > 2) {
-        std::cin.clrear();
+    while (!(std::cin >> x >> y) || x < 0 || x > 2 || y < 0 || y > 2) {
+        std::cin.clear();
         std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
         std::cout<<"Ivalid input. Please enter two numbers between 0 and 2: ";
 
