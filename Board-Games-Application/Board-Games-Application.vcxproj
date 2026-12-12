@@ -124,7 +124,9 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="D:\2nd\OOP\Assignment 3\XO_Game.cpp" />
     <ClCompile Include="FiveByFiveXO.cpp" />
+    <ClCompile Include="FourInARow.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="MemoryXO.cpp" />
     <ClCompile Include="NumericalXO.cpp" />
@@ -133,7 +135,9 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="BoardGame_Framework.h" />
+    <ClInclude Include="D:\2nd\OOP\Assignment 3\XO_Game.h" />
     <ClInclude Include="FiveByFiveXO.h" />
+    <ClInclude Include="FourInARow.h" />
     <ClInclude Include="MemoryXO.h" />
     <ClInclude Include="NumericalXO.h" />
     <ClInclude Include="SUS_Game.h" />
