@@ -39,6 +39,9 @@
     <ClCompile Include="FourInARow.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="MisereBoard.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="MemoryXO.h">
@@ -63,6 +66,9 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="FourInARow.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="MisereBoard.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

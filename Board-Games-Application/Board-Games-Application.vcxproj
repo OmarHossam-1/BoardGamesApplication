@@ -129,6 +129,7 @@
     <ClCompile Include="FourInARow.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="MemoryXO.cpp" />
+    <ClCompile Include="MisereBoard.cpp" />
     <ClCompile Include="NumericalXO.cpp" />
     <ClCompile Include="SUS_Game.cpp" />
     <ClCompile Include="WordXO.cpp" />
@@ -139,6 +140,7 @@
     <ClInclude Include="FiveByFiveXO.h" />
     <ClInclude Include="FourInARow.h" />
     <ClInclude Include="MemoryXO.h" />
+    <ClInclude Include="MisereBoard.h" />
     <ClInclude Include="NumericalXO.h" />
     <ClInclude Include="SUS_Game.h" />
     <ClInclude Include="WordXO.h" />
