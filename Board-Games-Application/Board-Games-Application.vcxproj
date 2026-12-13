@@ -125,23 +125,31 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="D:\2nd\OOP\Assignment 3\XO_Game.cpp" />
+    <ClCompile Include="DiamondBoard.cpp" />
     <ClCompile Include="FiveByFiveXO.cpp" />
+    <ClCompile Include="FourByFour_Game.cpp" />
     <ClCompile Include="FourInARow.cpp" />
+    <ClCompile Include="InfinityTicTacToe.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="MemoryXO.cpp" />
     <ClCompile Include="MisereBoard.cpp" />
     <ClCompile Include="NumericalXO.cpp" />
+    <ClCompile Include="Pyramid_Game.cpp" />
     <ClCompile Include="SUS_Game.cpp" />
     <ClCompile Include="WordXO.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="BoardGame_Framework.h" />
     <ClInclude Include="D:\2nd\OOP\Assignment 3\XO_Game.h" />
+    <ClInclude Include="DiamondBoard.h" />
     <ClInclude Include="FiveByFiveXO.h" />
+    <ClInclude Include="FourByFour_Game.h" />
     <ClInclude Include="FourInARow.h" />
+    <ClInclude Include="InfinityTicTacToe.h" />
     <ClInclude Include="MemoryXO.h" />
     <ClInclude Include="MisereBoard.h" />
     <ClInclude Include="NumericalXO.h" />
+    <ClInclude Include="Pyramid_Game.h" />
     <ClInclude Include="SUS_Game.h" />
     <ClInclude Include="WordXO.h" />
   </ItemGroup>

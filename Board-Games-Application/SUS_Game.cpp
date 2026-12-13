@@ -1,6 +1,7 @@
 #include "SUS_Game.h"
 #include <cctype>
 #include <iostream>
+#include <limits>
 
 SUS_Board::SUS_Board() : bgf::Board<char>(3, 3, '.') {}
 
@@ -100,7 +101,60 @@ void SUS_Board::display_scores() const {
 SUS_Player::SUS_Player(std::string name, char symbol, bgf::PlayerType type)
     : bgf::Player<char>(name, symbol, type) {}
 
-SUS_UI::SUS_UI() : bgf::ConsoleUI<char>(3) {}
+SUS_SmartAI::SUS_SmartAI(std::string name, char symbol, std::shared_ptr<SUS_Board> b)
+    : SUS_Player(name, symbol, bgf::PlayerType::AI), board_ptr(b) {
+}
+
+int SUS_SmartAI::evaluate_board(const SUS_Board& b, char ai_sym, char opp_sym) const {
+    return (b.get_score(ai_sym) - b.get_score(opp_sym)) * 100;
+}
+
+std::optional<bgf::Move<char>> SUS_SmartAI::choose_move() {
+    if (!board_ptr) return std::nullopt;
+
+    char ai_sym = get_symbol();
+    char opp_sym = (ai_sym == 'S') ? 'U' : 'S';
+
+    auto moves = board_ptr->get_valid_moves(ai_sym);
+    if (moves.empty()) return std::nullopt;
+
+    bgf::Move<char> best_move = moves.front();
+    int best_score = std::numeric_limits<int>::min();
+
+    for (const auto& m : moves) {
+        SUS_Board sim1 = *board_ptr;
+        if (!sim1.update_board(m))
+            continue;
+
+        int score = evaluate_board(sim1, ai_sym, opp_sym);
+
+        if (m.get_x() == 1 && m.get_y() == 1)
+            score += 3;
+
+        auto opp_moves = sim1.get_valid_moves(opp_sym);
+        if (!opp_moves.empty()) {
+            int worst_after_opp = std::numeric_limits<int>::max();
+            for (const auto& om : opp_moves) {
+                SUS_Board sim2 = sim1;
+                if (sim2.update_board(om)) {
+                    int s = evaluate_board(sim2, ai_sym, opp_sym);
+                    if (s < worst_after_opp)
+                        worst_after_opp = s;
+                }
+            }
+            score = worst_after_opp + (score / 4);
+        }
+
+        if (score > best_score) {
+            best_score = score;
+            best_move = m;
+        }
+    }
+
+    return best_move;
+}
+
+SUS_UI::SUS_UI(std::shared_ptr<SUS_Board> b) : bgf::ConsoleUI<char>(3), board_ptr(b) {}
 
 std::array<std::shared_ptr<bgf::Player<char>>, 2> SUS_UI::setup_players() {
     std::array<std::shared_ptr<bgf::Player<char>>, 2> players;
@@ -130,26 +184,31 @@ std::array<std::shared_ptr<bgf::Player<char>>, 2> SUS_UI::setup_players() {
     std::getline(std::cin >> std::ws, name2);
     std::cout << name2 << " will use " << symbol2 << '\n';
 
-    std::cout << "\nPlayer 1 type (1 Human / 2 Random): ";
+    std::cout << "\nPlayer 1 type (1 Human / 2 Random / 3 Smart AI): ";
     std::cin >> type1;
-    while (type1 != 1 && type1 != 2) {
-        std::cout << "Invalid choice. Enter 1 or 2: ";
+    while (type1 < 1 || type1 > 3) {
+        std::cout << "Invalid choice. Enter 1, 2, or 3: ";
         std::cin >> type1;
     }
 
-    std::cout << "Player 2 type (1 Human / 2 Random): ";
+    std::cout << "Player 2 type (1 Human / 2 Random / 3 Smart AI): ";
     std::cin >> type2;
-    while (type2 != 1 && type2 != 2) {
-        std::cout << "Invalid choice. Enter 1 or 2: ";
+    while (type2 < 1 || type2 > 3) {
+        std::cout << "Invalid choice. Enter 1, 2, or 3: ";
         std::cin >> type2;
     }
 
-    auto to_type = [](int c) {
-        return (c == 2) ? bgf::PlayerType::RANDOM : bgf::PlayerType::HUMAN;
+    auto make_player = [this](const std::string& name, char sym, int choice)
+        -> std::shared_ptr<bgf::Player<char>> {
+        if (choice == 2)
+            return std::make_shared<SUS_Player>(name, sym, bgf::PlayerType::RANDOM);
+        if (choice == 3)
+            return std::make_shared<SUS_SmartAI>(name, sym, board_ptr);
+        return std::make_shared<SUS_Player>(name, sym, bgf::PlayerType::HUMAN);
         };
 
-    players[0] = std::make_shared<SUS_Player>(name1, symbol1, to_type(type1));
-    players[1] = std::make_shared<SUS_Player>(name2, symbol2, to_type(type2));
+    players[0] = make_player(name1, symbol1, type1);
+    players[1] = make_player(name2, symbol2, type2);
 
     return players;
 }

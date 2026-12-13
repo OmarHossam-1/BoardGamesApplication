@@ -1,12 +1,16 @@
 #include "BoardGame_Framework.h"
-#include "XO_Game.h"
-#include "MisereBoard.h"
+#include "SUS_Game.h"
 #include "FourInARow.h"
 #include "FiveByFiveXO.h"
+#include "WordXO.h"
+#include "MisereBoard.h"
+#include "DiamondBoard.h"
+#include "FourByFour_Game.h"
+#include "Pyramid_Game.h"
 #include "MemoryXO.h"
 #include "NumericalXO.h"
-#include "WordXO.h"
-#include "SUS_Game.h"
+#include "InfinityTicTacToe.h"
+#include "XO_Game.h"
 
 #include <iostream>
 #include <memory>
@@ -16,14 +20,18 @@ int main() {
         std::cout << "\n========================================\n"
             << "          BOARD GAMES MENU\n"
             << "========================================\n"
-            << "  1. Classic Tic-Tac-Toe (X-O)\n"
-            << "  2. Misere Tic-Tac-Toe\n"
-            << "  3. Four-in-a-row\n"
-            << "  4. 5x5 Tic-Tac-Toe\n"
-            << "  5. Memory Tic-Tac-Toe\n"
-            << "  6. Numerical Tic-Tac-Toe\n"
-            << "  7. Word Tic-Tac-Toe\n"
-            << "  8. SUS\n"
+            << "  1. SUS\n"
+            << "  2. Four-in-a-row\n"
+            << "  3. 5x5 Tic-Tac-Toe\n"
+            << "  4. Word Tic-Tac-Toe\n"
+            << "  5. Misere Tic-Tac-Toe\n"
+            << "  6. Diamond Tic-Tac-Toe\n"
+            << "  7. 4x4 Tic-Tac-Toe\n"
+            << "  8. Pyramid Tic-Tac-Toe\n"
+            << "  9. Memory Tic-Tac-Toe\n"
+            << " 10. Numerical Tic-Tac-Toe\n"
+            << " 11. Infinity Tic-Tac-Toe\n"
+            << " 12. Classic Tic-Tac-Toe (X-O)\n"
             << "  0. Exit\n"
             << "========================================\n"
             << "Choose an option: ";
@@ -43,64 +51,8 @@ int main() {
         }
 
         if (choice == 1) {
-            auto board = std::make_shared<XOBoard>();
-            auto ui = std::make_shared<XOConsoleUI>();
-            auto players = ui->setup_players();
-
-            bgf::GameEngine<char> engine(board, players, ui);
-            engine.run();
-        }
-        else if (choice == 2) {
-            auto board = std::make_shared<MisereBoard>();
-            auto ui = std::make_shared<MisereConsoleUI>();
-            auto players = ui->setup_players();
-
-            bgf::GameEngine<char> engine(board, players, ui);
-            engine.run();
-        }
-        else if (choice == 3) {
-            auto board = std::make_shared<FourInARowBoard>();
-            auto ui = std::make_shared<FourInARowUI>();
-            auto players = ui->setup_players();
-
-            bgf::GameEngine<char> engine(board, players, ui);
-            engine.run();
-        }
-        else if (choice == 4) {
-            auto board = std::make_shared<FiveByFiveBoard>();
-            auto ui = std::make_shared<FiveByFiveConsoleUI>();
-            auto players = ui->setup_players();
-
-            bgf::GameEngine<char> engine(board, players, ui);
-            engine.run();
-        }
-        else if (choice == 5) {
-            auto board = std::make_shared<MemoryXOBoard>();
-            auto ui = std::make_shared<MemoryXOConsoleUI>();
-            auto players = ui->setup_players();
-
-            bgf::GameEngine<char> engine(board, players, ui);
-            engine.run();
-        }
-        else if (choice == 6) {
-            auto board = std::make_shared<NumericalBoard>();
-            auto ui = std::make_shared<NumericalConsoleUI>();
-            auto players = ui->setup_players();
-
-            bgf::GameEngine<int> engine(board, players, ui);
-            engine.run();
-        }
-        else if (choice == 7) {
-            auto board = std::make_shared<WordBoard>();
-            auto ui = std::make_shared<WordConsoleUI>();
-            auto players = ui->setup_players();
-
-            bgf::GameEngine<char> engine(board, players, ui);
-            engine.run();
-        }
-        else if (choice == 8) {
             auto board = std::make_shared<SUS_Board>();
-            auto ui = std::make_shared<SUS_UI>();
+            auto ui = std::make_shared<SUS_UI>(board);
             auto players = ui->setup_players();
 
             bgf::GameEngine<char> engine(board, players, ui);
@@ -119,6 +71,94 @@ int main() {
             else {
                 std::cout << "It's a draw!\n";
             }
+        }
+        else if (choice == 2) {
+            auto board = std::make_shared<FourInARowBoard>();
+            auto ui = std::make_shared<FourInARowUI>(board);
+            auto players = ui->setup_players();
+
+            bgf::GameEngine<char> engine(board, players, ui);
+            engine.run();
+        }
+        else if (choice == 3) {
+            auto board = std::make_shared<FiveByFiveBoard>();
+            auto ui = std::make_shared<FiveByFiveConsoleUI>(board);
+            auto players = ui->setup_players();
+
+            bgf::GameEngine<char> engine(board, players, ui);
+            engine.run();
+        }
+        else if (choice == 4) {
+            auto board = std::make_shared<WordBoard>();
+            auto ui = std::make_shared<WordConsoleUI>(board);
+            auto players = ui->setup_players();
+
+            bgf::GameEngine<char> engine(board, players, ui);
+            engine.run();
+        }
+        else if (choice == 5) {
+            auto board = std::make_shared<MisereBoard>();
+            auto ui = std::make_shared<MisereConsoleUI>();
+            auto players = ui->setup_players();
+
+            bgf::GameEngine<char> engine(board, players, ui);
+            engine.run();
+        }
+        else if (choice == 6) {
+            auto board = std::make_shared<DiamondBoard>();
+            auto ui = std::make_shared<DiamondUI>();
+            auto players = ui->setup_players();
+
+            bgf::GameEngine<char> engine(board, players, ui);
+            engine.run();
+        }
+        else if (choice == 7) {
+            auto board = std::make_shared<FourByFourBoard>();
+            auto ui = std::make_shared<FourByFourConsoleUI>();
+            auto players = ui->setup_players();
+
+            bgf::GameEngine<char> engine(board, players, ui);
+            engine.run();
+        }
+        else if (choice == 8) {
+            auto board = std::make_shared<PyramidBoard>();
+            auto ui = std::make_shared<PyramidConsoleUI>();
+            auto players = ui->setup_players();
+
+            bgf::GameEngine<char> engine(board, players, ui);
+            engine.run();
+        }
+        else if (choice == 9) {
+            auto board = std::make_shared<MemoryXOBoard>();
+            auto ui = std::make_shared<MemoryXOConsoleUI>();
+            auto players = ui->setup_players();
+
+            bgf::GameEngine<char> engine(board, players, ui);
+            engine.run();
+        }
+        else if (choice == 10) {
+            auto board = std::make_shared<NumericalBoard>();
+            auto ui = std::make_shared<NumericalConsoleUI>();
+            auto players = ui->setup_players();
+
+            bgf::GameEngine<int> engine(board, players, ui);
+            engine.run();
+        }
+        else if (choice == 11) {
+            auto board = std::make_shared<InfinityBoard>();
+            auto ui = std::make_shared<InfinityConsoleUI>();
+            auto players = ui->setup_players();
+
+            bgf::GameEngine<char> engine(board, players, ui);
+            engine.run();
+        }
+        else if (choice == 12) {
+            auto board = std::make_shared<XOBoard>();
+            auto ui = std::make_shared<XOConsoleUI>();
+            auto players = ui->setup_players();
+
+            bgf::GameEngine<char> engine(board, players, ui);
+            engine.run();
         }
         else {
             std::cout << "Invalid choice. Try again.\n";

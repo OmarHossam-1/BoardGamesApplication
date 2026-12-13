@@ -2,13 +2,12 @@
 #include <cctype>
 #include <fstream>
 #include <iostream>
+#include <limits>
 
-// Constructor: initialize 3x3 board and load dictionary words
 WordBoard::WordBoard(const std::string& dict_file) : bgf::Board<char>(3, 3, BLANK) {
     load_dictionary(dict_file);
 }
 
-// Read 3-letter words from file and normalize them to uppercase
 void WordBoard::load_dictionary(const std::string& filename) {
     std::ifstream file(filename);
     std::string word;
@@ -23,7 +22,10 @@ void WordBoard::load_dictionary(const std::string& filename) {
     }
 }
 
-// Check all 3 rows, 3 columns, and 2 diagonals for a valid word
+bool WordBoard::is_valid_word(const std::string& word) const {
+    return dictionary.count(word) > 0;
+}
+
 bool WordBoard::has_valid_word() const {
     for (int i = 0; i < 3; ++i) {
         if (board[i][0] != BLANK && board[i][1] != BLANK && board[i][2] != BLANK) {
@@ -53,7 +55,6 @@ bool WordBoard::has_valid_word() const {
     return false;
 }
 
-// Validate and place an English letter on an empty cell
 bool WordBoard::update_board(const bgf::Move<char>& move) {
     int x = move.get_x();
     int y = move.get_y();
@@ -70,19 +71,16 @@ bool WordBoard::update_board(const bgf::Move<char>& move) {
     return true;
 }
 
-// Check if a valid 3-letter word exists on the board
 bool WordBoard::is_win(const bgf::Player<char>& player) const {
     (void)player;
     return has_valid_word();
 }
 
-// Check draw condition: 9 moves played with no valid word formed
 bool WordBoard::is_draw(const bgf::Player<char>& player) const {
     (void)player;
     return n_moves == 9 && !has_valid_word();
 }
 
-// Return valid moves for empty cells using letters A-Z
 std::vector<bgf::Move<char>> WordBoard::get_valid_moves(char symbol) const {
     (void)symbol;
     std::vector<bgf::Move<char>> moves;
@@ -91,7 +89,7 @@ std::vector<bgf::Move<char>> WordBoard::get_valid_moves(char symbol) const {
         for (int c = 0; c < 3; ++c) {
             if (board[r][c] == BLANK) {
                 for (char ch = 'A'; ch <= 'Z'; ++ch) {
-                    moves.push_back(bgf::Move<char>(r, c, ch));
+                    moves.emplace_back(r, c, ch);
                 }
             }
         }
@@ -99,27 +97,100 @@ std::vector<bgf::Move<char>> WordBoard::get_valid_moves(char symbol) const {
     return moves;
 }
 
-// Constructor: set console cell width to 3
-WordConsoleUI::WordConsoleUI() : bgf::ConsoleUI<char>(3) {}
+WordSmartAI::WordSmartAI(std::string name, char symbol, std::shared_ptr<WordBoard> b)
+    : bgf::Player<char>(name, symbol, bgf::PlayerType::AI), board_ptr(b) {}
 
-// Setup Player 1 and Player 2
+int WordSmartAI::score_line(char a, char b, char c) const {
+    int filled = (a != ' ') + (b != ' ') + (c != ' ');
+    if (filled == 3) {
+        std::string w = { a, b, c };
+        return board_ptr->is_valid_word(w) ? 1000 : -5;
+    }
+    if (filled == 2) {
+        return 4;
+    }
+    if (filled == 1) {
+        return 1;
+    }
+    return 0;
+}
+
+int WordSmartAI::evaluate_board(const WordBoard& sim) const {
+    int total = 0;
+
+    for (int i = 0; i < 3; ++i) {
+        total += score_line(sim.get_cell(i, 0), sim.get_cell(i, 1), sim.get_cell(i, 2));
+        total += score_line(sim.get_cell(0, i), sim.get_cell(1, i), sim.get_cell(2, i));
+    }
+    total += score_line(sim.get_cell(0, 0), sim.get_cell(1, 1), sim.get_cell(2, 2));
+    total += score_line(sim.get_cell(0, 2), sim.get_cell(1, 1), sim.get_cell(2, 0));
+
+    return total;
+}
+
+std::optional<bgf::Move<char>> WordSmartAI::choose_move() {
+    if (!board_ptr) return std::nullopt;
+
+    const std::string candidates = "EAROTILNSCDMPHGUBFYWKVXZQJ";
+    bgf::Move<char> best_move(0, 0, 'E');
+    int best_score = std::numeric_limits<int>::min();
+
+    for (int r = 0; r < 3; ++r) {
+        for (int c = 0; c < 3; ++c) {
+            for (char ch : candidates) {
+                WordBoard sim = *board_ptr;
+                bgf::Move<char> m(r, c, ch);
+                if (!sim.update_board(m)) {
+                    break;
+                }
+
+                if (sim.has_valid_word()) {
+                    return m;
+                }
+
+                int score = evaluate_board(sim);
+                if (r == 1 && c == 1) {
+                    score += 2;
+                }
+
+                if (score > best_score) {
+                    best_score = score;
+                    best_move = m;
+                }
+            }
+        }
+    }
+
+    return best_move;
+}
+
+WordConsoleUI::WordConsoleUI(std::shared_ptr<WordBoard> b)
+    : bgf::ConsoleUI<char>(3), board_ptr(b) {}
+
 std::array<std::shared_ptr<bgf::Player<char>>, 2> WordConsoleUI::setup_players() {
     std::array<std::shared_ptr<bgf::Player<char>>, 2> players;
     std::string labels[2] = { "Player 1", "Player 2" };
 
     for (int i = 0; i < 2; ++i) {
         std::string name = prompt_player_name(labels[i]);
-        bgf::PlayerType type = prompt_player_type(labels[i]);
+        int choice;
+        std::cout << labels[i] << " type (1 Human / 2 Random / 3 Smart AI): ";
+        while (!(std::cin >> choice) || choice < 1 || choice > 3) {
+            std::cin.clear();
+            std::cin.ignore(1000, '\n');
+            std::cout << "Invalid choice. Enter 1, 2, or 3: ";
+        }
 
-        if (type == bgf::PlayerType::HUMAN)
-            players[i] = std::make_shared<bgf::Player<char>>(name, 'A', type);
-        else
+        if (choice == 1)
+            players[i] = std::make_shared<bgf::Player<char>>(name, 'A', bgf::PlayerType::HUMAN);
+        else if (choice == 2)
             players[i] = std::make_shared<bgf::RandomPlayer<char>>(name, 'A');
+        else
+            players[i] = std::make_shared<WordSmartAI>(name, 'A', board_ptr);
     }
     return players;
 }
 
-// Read row, column (0-2), and a letter from a human player
 std::optional<bgf::Move<char>> WordConsoleUI::get_human_move(const bgf::Player<char>& player) {
     int x, y;
     char letter;

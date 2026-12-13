@@ -39,7 +39,19 @@
     <ClCompile Include="FourInARow.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="DiamondBoard.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="FourByFour_Game.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Pyramid_Game.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="MisereBoard.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="InfinityTicTacToe.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
@@ -68,7 +80,19 @@
     <ClInclude Include="FourInARow.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="DiamondBoard.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="FourByFour_Game.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Pyramid_Game.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="MisereBoard.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="InfinityTicTacToe.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

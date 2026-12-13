@@ -34,9 +34,23 @@ public:
     SUS_Player(std::string name, char symbol, bgf::PlayerType type);
 };
 
-class SUS_UI : public bgf::ConsoleUI<char> {
+class SUS_SmartAI : public SUS_Player {
+private:
+    std::shared_ptr<SUS_Board> board_ptr;
+
+    int evaluate_board(const SUS_Board& b, char ai_sym, char opp_sym) const;
+
 public:
-    SUS_UI();
+    SUS_SmartAI(std::string name, char symbol, std::shared_ptr<SUS_Board> b);
+    std::optional<bgf::Move<char>> choose_move() override;
+};
+
+class SUS_UI : public bgf::ConsoleUI<char> {
+private:
+    std::shared_ptr<SUS_Board> board_ptr;
+
+public:
+    SUS_UI(std::shared_ptr<SUS_Board> b = nullptr);
 
     std::array<std::shared_ptr<bgf::Player<char>>, 2> setup_players() override;
     std::optional<bgf::Move<char>> get_human_move(const bgf::Player<char>& player) override;
