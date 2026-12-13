@@ -5,7 +5,7 @@ MisereBoard::MisereBoard():bgf::Board<char>(3,3,' ') { }
 
 bool MisereBoard::update_board(const bgf::Move<char> &move) {
     int x = move.get_x();
-    int y = move.get_y();
+    int y = bmove.get_y();
     char sym = move.get_symbol();
     if (!in_bounds(x,y)||board[x][y]!=' ') {
         return false;
