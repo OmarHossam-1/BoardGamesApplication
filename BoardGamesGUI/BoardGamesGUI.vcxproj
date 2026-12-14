@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectGuid>{a4b8e912-3c74-4d6a-9f21-8b5e42c107a9}</ProjectGuid>
+    <RootNamespace>BoardGamesGUI</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="Shared">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>WIN32;_DEBUG;_WINDOWS;NOMINMAX;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)GUI;$(ProjectDir)..\Board-Games-Application;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalDependencies>d2d1.lib;dwrite.lib;windowscodecs.lib;dwmapi.lib;winmm.lib;xaudio2.lib;ole32.lib;shlwapi.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <PostBuildEvent>
+      <Command>xcopy /E /I /Y "$(ProjectDir)Assets" "$(OutDir)Assets" &gt;nul
+copy /Y "$(ProjectDir)..\Board-Games-Application\dic.txt" "$(OutDir)dic.txt" &gt;nul</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_WINDOWS;NOMINMAX;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)GUI;$(ProjectDir)..\Board-Games-Application;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalDependencies>d2d1.lib;dwrite.lib;windowscodecs.lib;dwmapi.lib;winmm.lib;xaudio2.lib;ole32.lib;shlwapi.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <PostBuildEvent>
+      <Command>xcopy /E /I /Y "$(ProjectDir)Assets" "$(OutDir)Assets" &gt;nul
+copy /Y "$(ProjectDir)..\Board-Games-Application\dic.txt" "$(OutDir)dic.txt" &gt;nul</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>_DEBUG;_WINDOWS;NOMINMAX;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)GUI;$(ProjectDir)..\Board-Games-Application;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalDependencies>d2d1.lib;dwrite.lib;windowscodecs.lib;dwmapi.lib;winmm.lib;xaudio2.lib;ole32.lib;shlwapi.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <PostBuildEvent>
+      <Command>xcopy /E /I /Y "$(ProjectDir)Assets" "$(OutDir)Assets" &gt;nul
+copy /Y "$(ProjectDir)..\Board-Games-Application\dic.txt" "$(OutDir)dic.txt" &gt;nul</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>NDEBUG;_WINDOWS;NOMINMAX;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)GUI;$(ProjectDir)..\Board-Games-Application;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalDependencies>d2d1.lib;dwrite.lib;windowscodecs.lib;dwmapi.lib;winmm.lib;xaudio2.lib;ole32.lib;shlwapi.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <PostBuildEvent>
+      <Command>xcopy /E /I /Y "$(ProjectDir)Assets" "$(OutDir)Assets" &gt;nul
+copy /Y "$(ProjectDir)..\Board-Games-Application\dic.txt" "$(OutDir)dic.txt" &gt;nul</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <!-- Existing Game Implementations (Read-Only Reuse, Excluding main.cpp) -->
+    <ClCompile Include="..\Board-Games-Application\DiamondBoard.cpp" />
+    <ClCompile Include="..\Board-Games-Application\FiveByFiveXO.cpp" />
+    <ClCompile Include="..\Board-Games-Application\FourByFour_Game.cpp" />
+    <ClCompile Include="..\Board-Games-Application\FourInARow.cpp" />
+    <ClCompile Include="..\Board-Games-Application\InfinityTicTacToe.cpp" />
+    <ClCompile Include="..\Board-Games-Application\MemoryXO.cpp" />
+    <ClCompile Include="..\Board-Games-Application\MisereBoard.cpp" />
+    <ClCompile Include="..\Board-Games-Application\NumericalXO.cpp" />
+    <ClCompile Include="..\Board-Games-Application\Pyramid_Game.cpp" />
+    <ClCompile Include="..\Board-Games-Application\SUS_Game.cpp" />
+    <ClCompile Include="..\Board-Games-Application\WordXO.cpp" />
+    <ClCompile Include="..\Board-Games-Application\XO_Game.cpp" />
+    <!-- BoardVerse GUI Application -->
+    <ClCompile Include="GUI\Application\App.cpp" />
+    <ClCompile Include="GUI\Application\WinMain.cpp" />
+    <ClCompile Include="GUI\Components\D2DHelpers.cpp" />
+    <ClCompile Include="GUI\Components\Dialogs.cpp" />
+    <ClCompile Include="GUI\Components\GameBoardRenderer.cpp" />
+    <ClCompile Include="GUI\Components\GameCard.cpp" />
+    <ClCompile Include="GUI\Components\Sidebar.cpp" />
+    <ClCompile Include="GUI\Core\AssetManager.cpp" />
+    <ClCompile Include="GUI\Core\AudioManager.cpp" />
+    <ClCompile Include="GUI\Core\GameController.cpp" />
+    <ClCompile Include="GUI\Core\GameFactory.cpp" />
+    <ClCompile Include="GUI\Core\GameRegistry.cpp" />
+    <ClCompile Include="GUI\Core\GameSession.cpp" />
+    <ClCompile Include="GUI\Core\UserProfileStore.cpp" />
+    <ClCompile Include="GUI\Screens\GameplayScreen.cpp" />
+    <ClCompile Include="GUI\Screens\HomeScreen.cpp" />
+    <ClCompile Include="GUI\Screens\PlayerSetupScreen.cpp" />
+    <ClCompile Include="GUI\Screens\ResultScreen.cpp" />
+    <ClCompile Include="GUI\Screens\SettingsScreen.cpp" />
+    <ClCompile Include="GUI\Screens\SplashScreen.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\Board-Games-Application\BoardGame_Framework.h" />
+    <ClInclude Include="GUI\Application\App.h" />
+    <ClInclude Include="GUI\Application\Theme.h" />
+    <ClInclude Include="GUI\Components\D2DHelpers.h" />
+    <ClInclude Include="GUI\Components\Dialogs.h" />
+    <ClInclude Include="GUI\Components\GameBoardRenderer.h" />
+    <ClInclude Include="GUI\Components\GameCard.h" />
+    <ClInclude Include="GUI\Components\Sidebar.h" />
+    <ClInclude Include="GUI\Core\AssetManager.h" />
+    <ClInclude Include="GUI\Core\AudioManager.h" />
+    <ClInclude Include="GUI\Core\GameController.h" />
+    <ClInclude Include="GUI\Core\GameFactory.h" />
+    <ClInclude Include="GUI\Core\GameMetadata.h" />
+    <ClInclude Include="GUI\Core\GameRegistry.h" />
+    <ClInclude Include="GUI\Core\GameSession.h" />
+    <ClInclude Include="GUI\Core\UserProfileStore.h" />
+    <ClInclude Include="GUI\Screens\GameplayScreen.h" />
+    <ClInclude Include="GUI\Screens\HomeScreen.h" />
+    <ClInclude Include="GUI\Screens\PlayerSetupScreen.h" />
+    <ClInclude Include="GUI\Screens\ResultScreen.h" />
+    <ClInclude Include="GUI\Screens\SettingsScreen.h" />
+    <ClInclude Include="GUI\Screens\SplashScreen.h" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>
